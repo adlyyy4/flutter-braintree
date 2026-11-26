@@ -1,26 +1,26 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:braintree_flutter_plus/braintree_flutter_plus.dart';
 
 void main() => runApp(
-      MaterialApp(
-        theme: ThemeData(
-          brightness: Brightness.light,
-          colorScheme: const ColorScheme(
-            brightness: Brightness.light,
-            primary: Colors.black,
-            onPrimary: Colors.white,
-            secondary: Colors.white,
-            onSecondary: Colors.black,
-            error: Color(0xff86151E),
-            onError: Colors.white,
-            surface: Colors.white,
-            onSurface: Colors.black,
-          ),
-          splashColor: Colors.transparent,
-        ),
-        home: MyApp(),
+  MaterialApp(
+    theme: ThemeData(
+      brightness: Brightness.light,
+      colorScheme: const ColorScheme(
+        brightness: Brightness.light,
+        primary: Colors.black,
+        onPrimary: Colors.white,
+        secondary: Colors.white,
+        onSecondary: Colors.black,
+        error: Color(0xff86151E),
+        onError: Colors.white,
+        surface: Colors.white,
+        onSurface: Colors.black,
       ),
-    );
+      splashColor: Colors.transparent,
+    ),
+    home: MyApp(),
+  ),
+);
 
 class MyApp extends StatefulWidget {
   const MyApp({super.key});
@@ -33,13 +33,13 @@ class _MyAppState extends State<MyApp> {
   static final String tokenizationKey = 'sandbox_x65773jc_yhgk5ghs4hkpgq4f';
 
   void showNonce(BraintreePaymentMethodNonce nonce) {
-    print('=== PayPal Response ===');
-    print('Nonce: ${nonce.nonce}');
-    print('Type Label: ${nonce.typeLabel}');
-    print('Description: ${nonce.description}');
-    print('Is Default: ${nonce.isDefault}');
-    print('Amount: ${nonce.amount}');
-    print('=====================');
+    debugPrint('=== PayPal Response ===');
+    debugPrint('Nonce: ${nonce.nonce}');
+    debugPrint('Type Label: ${nonce.typeLabel}');
+    debugPrint('Description: ${nonce.description}');
+    debugPrint('Is Default: ${nonce.isDefault}');
+    debugPrint('Amount: ${nonce.amount}');
+    debugPrint('=====================');
 
     showDialog(
       context: context,
@@ -68,9 +68,7 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Braintree example app'),
-      ),
+      appBar: AppBar(title: const Text('Braintree example app')),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -153,7 +151,8 @@ class _MyAppState extends State<MyApp> {
               onPressed: () async {
                 final request = BraintreePayPalRequest(
                   amount: null,
-                  billingAgreementDescription: 'I hereby agree that flutter_braintree is great.',
+                  billingAgreementDescription:
+                      'I hereby agree that flutter_braintree is great.',
                   displayName: 'Your Company',
                 );
                 final result = await Braintree.requestPaypalNonce(

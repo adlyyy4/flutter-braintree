@@ -1,3 +1,26 @@
+## 8.0.0
+
+### Breaking changes
+- **The plugin now uses the standalone `material_ui` package.** Its widgets (the payment sheet,
+  card form and image views) import `package:material_ui/material_ui.dart` instead of
+  `package:flutter/material.dart`, which Flutter has decoupled from the framework. The Dart API is
+  unchanged, but **your app's `MaterialApp` must now come from `material_ui` too**. If it still
+  comes from `package:flutter/material.dart`, `BraintreeDropIn.start` fails with
+  "No MaterialLocalizations found". To migrate, run
+  `dart fix --apply --code=migrate_design_widgets` in your app; see the
+  [`material_ui` migration notes](https://pub.dev/packages/material_ui). If other packages in your
+  app still use `package:flutter/material.dart`, wrap your app with
+  `MaterialUiCompatibilityBridge` as described there.
+- **Minimum Flutter is now 3.47 and minimum Dart is now 3.13** (from Flutter 3.10 / Dart 3.8),
+  required by `material_ui`.
+
+### Internal / tooling
+- Plugin `android/build.gradle` no longer references the Kotlin Gradle Plugin (KGP). This module is
+  Java-only, so nothing is compiled differently; it removes Flutter's "plugins that apply Kotlin
+  Gradle Plugin" warning, which future Flutter versions will turn into a build failure.
+- Example app migrated to `material_ui`, Gradle 9.5, Android Gradle Plugin 9.3.1 and
+  `foojay-resolver-convention` 1.0.0, meeting Flutter 3.50's minimum Gradle 9.3.1 and AGP 9.1.1.
+
 ## 7.1.0
 
 ### Features

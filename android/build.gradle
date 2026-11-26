@@ -9,15 +9,10 @@ plugins {
 group = 'com.example.flutter_braintree'
 version = '1.0'
 
-// AGP 9 provides built-in Kotlin; older AGP needs the standalone Kotlin Gradle
-// Plugin. Declaring it here (conditionally) also tells the Flutter Gradle tool
-// that this module manages its own Kotlin plugin, so it won't force-apply the
-// KGP — which would conflict with AGP 9's built-in Kotlin. This is a Java-only
-// module, so no Kotlin compiler options are configured.
-def agpMajorVersion = com.android.Version.ANDROID_GRADLE_PLUGIN_VERSION.tokenize('.')[0].toInteger()
-if (agpMajorVersion < 9) {
-    apply plugin: 'org.jetbrains.kotlin.android'
-}
+// This is a Java-only module, so it does not apply the Kotlin Gradle Plugin
+// (KGP). Under AGP 9 the consuming app uses built-in Kotlin; on older AGP the
+// Flutter Gradle tool applies KGP itself when needed. Flutter flags plugins that
+// mention KGP in their build file, so it must not be referenced here at all.
 
 rootProject.allprojects {
     repositories {

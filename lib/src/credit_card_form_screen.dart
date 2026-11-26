@@ -4,7 +4,7 @@ import 'package:braintree_flutter_plus/src/formatter/input_four_digit_format.dar
 import 'package:braintree_flutter_plus/src/widgets/image_view_component.dart';
 import 'package:braintree_flutter_plus/src/widgets/text_field_widget.dart';
 import 'package:braintree_flutter_plus/src/formatter/card_detector.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../braintree_flutter_plus.dart';
 
 class CreditCardFormScreen extends StatefulWidget {
